@@ -1,0 +1,3667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>تطبيقات آل سنجق</title>
+    
+    <!-- Telegram Web App Script -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           🎨 CSS Variables & Root Styles
+           ========================================== */
+        :root {
+            /* Dark Theme Colors (Default) */
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a35;
+            --bg-tertiary: #252547;
+            --bg-card: linear-gradient(145deg, #1e1e3f, #161630);
+            --bg-card-hover: linear-gradient(145deg, #252550, #1a1a40);
+            --bg-glass: rgba(30, 30, 63, 0.8);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --text-tertiary: #6b6b8d;
+            
+            --accent-primary: #6c5ce7;
+            --accent-secondary: #a29bfe;
+            --accent-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --accent-glow: rgba(108, 92, 231, 0.4);
+            
+            --success: #00d26a;
+            --success-bg: rgba(0, 210, 106, 0.15);
+            --warning: #ffc107;
+            --danger: #ff4757;
+            --info: #00bcd4;
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(108, 92, 231, 0.3);
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 30px var(--accent-glow);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --font-family: 'Cairo', sans-serif;
+            --header-height: 70px;
+            --bottom-nav-height: 70px;
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: #f5f7fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e8ecf1;
+            --bg-card: linear-gradient(145deg, #ffffff, #f0f2f5);
+            --bg-card-hover: linear-gradient(145deg, #f8f9fc, #ffffff);
+            --bg-glass: rgba(255, 255, 255, 0.9);
+            
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5a7a;
+            --text-tertiary: #9a9ab0;
+            
+            --border-color: rgba(0, 0, 0, 0.08);
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ==========================================
+           🔧 Reset & Base Styles
+           ========================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: var(--radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        /* ==========================================
+           🎭 Animations & Keyframes
+           ========================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+            50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px var(--accent-glow); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes downloadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           🏗️ Layout Components
+           ========================================== */
+        .app-container {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: var(--bottom-nav-height);
+        }
+
+        /* ==========================================
+           📱 Header Styles
+           ========================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow-glow);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .header-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-logo-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-size: 1.2rem;
+        }
+
+        .header-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .header-btn:active {
+            transform: scale(0.95);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .admin-btn:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+        }
+
+        /* ==========================================
+           📑 Main Content Area
+           ========================================== */
+        .main-content {
+            margin-top: var(--header-height);
+            flex: 1;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ==========================================
+           🔍 Search Bar
+           ========================================== */
+        .search-container {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.5s ease 0.1s both;
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 55px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 0 55px 0 20px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: var(--transition-normal);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            font-size: 1.3rem;
+            color: var(--text-tertiary);
+            transition: var(--transition-normal);
+        }
+
+        .search-input:focus + .search-icon,
+        .search-input:not(:placeholder-shown) + .search-icon {
+            color: var(--accent-primary);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .search-clear.show {
+            display: flex;
+        }
+
+        .search-clear:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* ==========================================
+           📊 Stats Bar
+           ========================================== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.5s ease 0.2s both;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 18px 15px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .stat-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: block;
+            animation: countUp 0.5s ease;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           🏷️ Categories / Filters
+           ========================================== */
+        .categories-container {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.5s ease 0.3s both;
+        }
+
+        .categories-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            scroll-snap-align: start;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-chip:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        .category-chip.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .category-chip .emoji {
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================
+           📱 Apps Grid & Cards
+           ========================================== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.5s ease 0.4s both;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            font-size: 1.5rem;
+        }
+
+        .view-all-btn {
+            padding: 8px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .view-all-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+            animation: fadeInUp 0.5s ease 0.5s both;
+        }
+
+        /* App Card - Main Styles */
+        .app-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-normal);
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-primary);
+        }
+
+        .app-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .app-card:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .app-card-inner {
+            padding: 20px;
+        }
+
+        .app-card-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .app-icon-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .app-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+
+        .app-card:hover .app-icon {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .app-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--success);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            animation: bounceIn 0.5s ease;
+        }
+
+        .app-badge.new {
+            background: linear-gradient(135deg, #00d26a, #00b359);
+        }
+
+        .app-badge.updated {
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+        }
+
+        .app-badge.popular {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .app-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .app-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .app-developer {
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .app-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .app-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            background: var(--bg-tertiary);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        .app-meta-item .icon {
+            font-size: 0.85rem;
+        }
+
+        .app-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Screenshots Carousel */
+        .app-screenshots {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .app-screenshots::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .app-screenshot {
+            flex-shrink: 0;
+            width: 120px;
+            height: 200px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            scroll-snap-align: start;
+            transition: var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .app-screenshot:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-primary);
+        }
+
+        /* Download Section */
+        .app-download-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .download-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .download-count {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .download-count .icon {
+            color: var(--success);
+        }
+
+        .download-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Download Button */
+        .download-btn {
+            position: relative;
+            padding: 12px 30px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            overflow: hidden;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .download-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .download-btn:active {
+            transform: scale(0.95);
+        }
+
+        .download-btn .icon {
+            font-size: 1.2rem;
+            transition: var(--transition-normal);
+        }
+
+        .download-btn:hover .icon {
+            animation: bounceIn 0.5s ease;
+        }
+
+        .download-btn.downloading {
+            pointer-events: none;
+            background: var(--bg-tertiary);
+        }
+
+        .download-btn.downloading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+            animation: downloadProgress 2s ease forwards;
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        /* ==========================================
+           📋 App Details Modal
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-height: 90vh;
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            overflow: hidden;
+            transform: translateY(100%);
+            transition: var(--transition-slow);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            position: sticky;
+            top: 0;
+            background: var(--bg-secondary);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 10;
+        }
+
+        .modal-handle {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 5px;
+            background: var(--border-color);
+            border-radius: var(--radius-full);
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(90vh - 80px);
+        }
+
+        /* ==========================================
+           🔧 Admin Panel Styles
+           ========================================== */
+        .admin-panel {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .admin-header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .admin-tab {
+            flex-shrink: 0;
+            padding: 12px 24px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-tab:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .admin-tab.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: white;
+        }
+
+        .admin-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        /* Add App Form */
+        .form-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-label .required {
+            color: var(--danger);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: var(--transition-normal);
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* File Upload */
+        .file-upload-wrapper {
+            position: relative;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            background: var(--bg-secondary);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--accent-primary);
+            background: rgba(108, 92, 231, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(108, 92, 231, 0.1);
+            transform: scale(1.02);
+        }
+
+        .file-upload-area.has-file {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .file-upload-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .file-upload-hint {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        .file-upload-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            margin-top: 15px;
+        }
+
+        .file-preview-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .file-preview-info {
+            flex: 1;
+        }
+
+        .file-preview-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            word-break: break-all;
+        }
+
+        .file-preview-size {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        .file-preview-remove {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--danger);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .file-preview-remove:hover {
+            transform: scale(1.1);
+        }
+
+        /* Screenshots Upload */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .screenshot-item {
+            position: relative;
+            aspect-ratio: 9/16;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .screenshot-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--danger);
+            border: none;
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .screenshot-item:hover .screenshot-remove {
+            opacity: 1;
+        }
+
+        .add-screenshot-btn {
+            aspect-ratio: 9/16;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            color: var(--text-tertiary);
+        }
+
+        .add-screenshot-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .submit-btn .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: rotate 0.8s linear infinite;
+        }
+
+        /* Apps Management Table */
+        .apps-table-container {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .apps-table-header {
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .apps-table-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .apps-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .app-list-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-fast);
+        }
+
+        .app-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .app-list-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .app-list-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            background: var(--bg-tertiary);
+        }
+
+        .app-list-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .app-list-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .app-list-stats {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .app-list-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-md);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 1.1rem;
+        }
+
+        .action-btn.edit {
+            background: rgba(0, 188, 212, 0.15);
+            color: var(--info);
+        }
+
+        .action-btn.edit:hover {
+            background: var(--info);
+            color: white;
+        }
+
+        .action-btn.delete {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--danger);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* ==========================================
+           🧭 Bottom Navigation
+           ========================================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--bottom-nav-height);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+            padding: 0 10px;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 10px 5px;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            border-radius: var(--radius-md);
+            position: relative;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 30px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-full);
+            transition: var(--transition-normal);
+        }
+
+        .nav-item:hover {
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .nav-item.active::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-item.active .nav-icon {
+            color: var(--accent-primary);
+            transform: scale(1.1);
+        }
+
+        .nav-item.active .nav-label {
+            color: var(--accent-primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+            color: var(--text-tertiary);
+            transition: var(--transition-normal);
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            transition: var(--transition-normal);
+        }
+
+        /* ==========================================
+           🔔 Toast Notifications
+           ========================================== */
+        .toast-container {
+            position: fixed;
+            top: calc(var(--header-height) + 20px);
+            left: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: var(--transition-normal);
+            pointer-events: auto;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-right: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-right: 4px solid var(--danger);
+        }
+
+        .toast.warning {
+            border-right: 4px solid var(--warning);
+        }
+
+        .toast.info {
+            border-right: 4px solid var(--info);
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast.success .toast-icon { color: var(--success); }
+        .toast.error .toast-icon { color: var(--danger); }
+        .toast.warning .toast-icon { color: var(--warning); }
+        .toast.info .toast-icon { color: var(--info); }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .toast-message {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .toast-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .toast-close:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* ==========================================
+           ⏳ Loading States
+           ========================================== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: var(--transition-slow);
+        }
+
+        .loading-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: rotate 0.8s linear infinite;
+        }
+
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            animation: pulse 1.5s ease-in-out infinite;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .loading-progress {
+            width: 200px;
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            background: var(--accent-gradient);
+            width: 0;
+            animation: shimmer 1.5s ease-in-out infinite;
+            background-size: 200% auto;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-md);
+        }
+
+        .skeleton-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .skeleton-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-lg);
+        }
+
+        .skeleton-text {
+            height: 16px;
+            margin-bottom: 10px;
+        }
+
+        .skeleton-text.short {
+            width: 60%;
+        }
+
+        .skeleton-text.medium {
+            width: 80%;
+        }
+
+        .skeleton-btn {
+            height: 45px;
+            width: 120px;
+            border-radius: var(--radius-full);
+        }
+
+        /* ==========================================
+           🎨 Empty States
+           ========================================== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .empty-state-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .empty-state-text {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .empty-state-btn {
+            padding: 12px 30px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .empty-state-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ==========================================
+           📱 Responsive Adjustments
+           ========================================== */
+        @media (min-width: 480px) {
+            .apps-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .modal-content {
+                max-width: 500px;
+                margin: 0 auto;
+                border-radius: var(--radius-xl);
+                max-height: 80vh;
+            }
+            
+            .modal-overlay {
+                align-items: center;
+                padding: 20px;
+            }
+        }
+
+        /* ==========================================
+           🌟 Special Effects
+           ========================================== */
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-effect {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .glow-effect {
+            box-shadow: var(--shadow-glow);
+        }
+
+        .hover-lift {
+            transition: var(--transition-normal);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-primary);
+            animation: confettiFall 3s ease-in-out forwards;
+            z-index: 4000;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hide scrollbar for cleaner look */
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Tap highlight removal for iOS */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Prevent text selection on buttons */
+        button, .nav-item, .category-chip {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Image screenshot viewer */
+        .screenshot-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .screenshot-viewer.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .screenshot-viewer img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: var(--radius-lg);
+            transform: scale(0.8);
+            transition: var(--transition-slow);
+        }
+
+        .screenshot-viewer.active img {
+            transform: scale(1);
+        }
+
+        .screenshot-viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .screenshot-viewer-close:hover {
+            background: var(--danger);
+        }
+
+        /* Version Badge */
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Rating Stars */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .rating-star {
+            color: var(--warning);
+            font-size: 0.9rem;
+        }
+
+        .rating-star.empty {
+            color: var(--text-tertiary);
+        }
+
+        .rating-value {
+            margin-right: 5px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-full);
+            transition: width 0.5s ease;
+        }
+
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .switch.active {
+            background: var(--accent-primary);
+        }
+
+        .switch-handle {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .switch.active .switch-handle {
+            left: calc(100% - 25px);
+        }
+
+        /* Badge Counter */
+        .badge-counter {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 20px;
+            height: 20px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            animation: bounceIn 0.3s ease;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 20px 0;
+        }
+
+        /* Chip/Tag */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .chip.primary {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent-secondary);
+        }
+
+        .chip.success {
+            background: rgba(0, 210, 106, 0.15);
+            color: var(--success);
+        }
+
+        .chip.warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--warning);
+        }
+
+        .chip.danger {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-logo">📱</div>
+        <div class="loading-text">جاري تحميل التطبيقات...</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Screenshot Viewer -->
+    <div class="screenshot-viewer" id="screenshotViewer" onclick="closeScreenshotViewer()">
+        <button class="screenshot-viewer-close" onclick="closeScreenshotViewer()">✕</button>
+        <img id="screenshotViewerImage" src="" alt="Screenshot">
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-logo">
+                <div class="header-logo-icon">📱</div>
+                <div class="header-logo-text">
+                    <span class="header-logo-title">تطبيقات آل سنجق</span>
+                    <span class="header-logo-subtitle">متجر التطبيقات الحصرية</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="toggleTheme()" id="themeToggle" title="تغيير المظهر">
+                    🌙
+                </button>
+                <button class="header-btn admin-btn" id="adminPanelBtn" style="display: none;" onclick="toggleAdminPanel()">
+                    ⚙️
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن تطبيق..." oninput="handleSearch(this.value)">
+                    <span class="search-icon">🔍</span>
+                    <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar" id="statsBar">
+                <div class="stat-card">
+                    <span class="stat-icon">📱</span>
+                    <span class="stat-value" id="totalApps">0</span>
+                    <span class="stat-label">تطبيق</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📥</span>
+                    <span class="stat-value" id="totalDownloads">0</span>
+                    <span class="stat-label">تحميل</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-value" id="totalUsers">0</span>
+                    <span class="stat-label">مستخدم</span>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories-container">
+                <h3 class="categories-title">
+                    <span>🏷️</span>
+                    <span>التصنيفات</span>
+                </h3>
+                <div class="categories-scroll hide-scrollbar" id="categoriesScroll">
+                    <button class="category-chip active" data-category="all" onclick="filterByCategory('all')">
+                        <span class="emoji">🌟</span>
+                        <span>الكل</span>
+                    </button>
+                    <button class="category-chip" data-category="tools" onclick="filterByCategory('tools')">
+                        <span class="emoji">🛠️</span>
+                        <span>أدوات</span>
+                    </button>
+                    <button class="category-chip" data-category="social" onclick="filterByCategory('social')">
+                        <span class="emoji">💬</span>
+                        <span>تواصل</span>
+                    </button>
+                    <button class="category-chip" data-category="games" onclick="filterByCategory('games')">
+                        <span class="emoji">🎮</span>
+                        <span>ألعاب</span>
+                    </button>
+                    <button class="category-chip" data-category="media" onclick="filterByCategory('media')">
+                        <span class="emoji">🎬</span>
+                        <span>وسائط</span>
+                    </button>
+                    <button class="category-chip" data-category="education" onclick="filterByCategory('education')">
+                        <span class="emoji">📚</span>
+                        <span>تعليم</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Apps Section -->
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="icon">🚀</span>
+                    <span>التطبيقات</span>
+                </h2>
+                <button class="view-all-btn" onclick="showAllApps()">عرض الكل</button>
+            </div>
+
+            <!-- Apps Grid -->
+            <div class="apps-grid" id="appsGrid">
+                <!-- Apps will be loaded here dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon">📭</div>
+                <h3 class="empty-state-title">لا توجد تطبيقات</h3>
+                <p class="empty-state-text">لم يتم العثور على أي تطبيقات. جرب البحث بكلمات مختلفة.</p>
+                <button class="empty-state-btn" onclick="clearSearch()">إعادة ضبط البحث</button>
+            </div>
+        </main>
+
+        <!-- Admin Panel (Hidden by default) -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2>
+                    <span>⚙️</span>
+                    <span>لوحة التحكم</span>
+                </h2>
+                <p>مرحباً بك في لوحة إدارة التطبيقات</p>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="add-app" onclick="switchAdminTab('add-app')">
+                    <span>➕</span>
+                    <span>إضافة تطبيق</span>
+                </button>
+                <button class="admin-tab" data-tab="manage-apps" onclick="switchAdminTab('manage-apps')">
+                    <span>📋</span>
+                    <span>إدارة التطبيقات</span>
+                </button>
+                <button class="admin-tab" data-tab="statistics" onclick="switchAdminTab('statistics')">
+                    <span>📊</span>
+                    <span>الإحصائيات</span>
+                </button>
+            </div>
+
+            <!-- Add App Section -->
+            <div class="admin-section active" id="add-app-section">
+                <div class="form-card">
+                    <h3 class="form-title">
+                        <span>📱</span>
+                        <span>إضافة تطبيق جديد</span>
+                    </h3>
+                    
+                    <form id="addAppForm" onsubmit="handleAddApp(event)">
+                        <!-- App Name -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                اسم التطبيق <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" id="appName" placeholder="مثال: تطبيق المحادثات" required>
+                        </div>
+
+                        <!-- App Description -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                وصف التطبيق <span class="required">*</span>
+                            </label>
+                            <textarea class="form-textarea" id="appDescription" placeholder="اكتب وصفاً تفصيلياً للتطبيق..." required></textarea>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                التصنيف <span class="required">*</span>
+                            </label>
+                            <select class="form-select" id="appCategory" required>
+                                <option value="">اختر التصنيف</option>
+                                <option value="tools">🛠️ أدوات</option>
+                                <option value="social">💬 تواصل</option>
+                                <option value="games">🎮 ألعاب</option>
+                                <option value="media">🎬 وسائط</option>
+                                <option value="education">📚 تعليم</option>
+                            </select>
+                        </div>
+
+                        <!-- Version -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                رقم الإصدار <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" id="appVersion" placeholder="مثال: 1.0.0" required>
+                        </div>
+
+                        <!-- App Icon Upload -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                أيقونة التطبيق <span class="required">*</span>
+                            </label>
+                            <div class="file-upload-wrapper">
+                                <div class="file-upload-area" id="iconUploadArea">
+                                    <span class="file-upload-icon">🖼️</span>
+                                    <p class="file-upload-text">اضغط أو اسحب صورة الأيقونة هنا</p>
+                                    <p class="file-upload-hint">PNG, JPG (512x512 مفضل)</p>
+                                    <input type="file" class="file-upload-input" id="appIcon" accept="image/*" onchange="handleIconUpload(this)">
+                                </div>
+                                <div class="file-preview" id="iconPreview" style="display: none;">
+                                    <div class="file-preview-icon">
+                                        <img id="iconPreviewImage" src="" alt="Icon" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                                    </div>
+                                    <div class="file-preview-info">
+                                        <div class="file-preview-name" id="iconFileName"></div>
+                                        <div class="file-preview-size" id="iconFileSize"></div>
+                                    </div>
+                                    <button type="button" class="file-preview-remove" onclick="removeIcon()">✕</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- APK File Upload -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                ملف APK <span class="required">*</span>
+                            </label>
+                            <div class="file-upload-wrapper">
+                                <div class="file-upload-area" id="apkUploadArea">
+                                    <span class="file-upload-icon">📦</span>
+                                    <p class="file-upload-text">اضغط أو اسحب ملف APK هنا</p>
+                                    <p class="file-upload-hint">الحد الأقصى: 50MB</p>
+                                    <input type="file" class="file-upload-input" id="appApk" accept=".apk" onchange="handleApkUpload(this)">
+                                </div>
+                                <div class="file-preview" id="apkPreview" style="display: none;">
+                                    <div class="file-preview-icon">📱</div>
+                                    <div class="file-preview-info">
+                                        <div class="file-preview-name" id="apkFileName"></div>
+                                        <div class="file-preview-size" id="apkFileSize"></div>
+                                    </div>
+                                    <button type="button" class="file-preview-remove" onclick="removeApk()">✕</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Screenshots Upload -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                لقطات الشاشة (اختياري)
+                            </label>
+                            <div class="screenshots-grid" id="screenshotsGrid">
+                                <div class="add-screenshot-btn" onclick="document.getElementById('screenshotInput').click()">
+                                    <span style="font-size: 2rem;">➕</span>
+                                    <span style="font-size: 0.8rem;">إضافة صورة</span>
+                                </div>
+                            </div>
+                            <input type="file" id="screenshotInput" accept="image/*" multiple style="display: none;" onchange="handleScreenshotsUpload(this)">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn" id="submitAppBtn">
+                            <span>🚀</span>
+                            <span>نشر التطبيق</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Manage Apps Section -->
+            <div class="admin-section" id="manage-apps-section">
+                <div class="apps-table-container">
+                    <div class="apps-table-header">
+                        <h3 class="apps-table-title">
+                            <span>📋</span>
+                            <span>قائمة التطبيقات</span>
+                        </h3>
+                        <span class="chip primary" id="appsCountChip">0 تطبيق</span>
+                    </div>
+                    <div class="apps-list" id="adminAppsList">
+                        <!-- Apps list will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="admin-section" id="statistics-section">
+                <div class="form-card">
+                    <h3 class="form-title">
+                        <span>📊</span>
+                        <span>إحصائيات المتجر</span>
+                    </h3>
+                    
+                    <div class="stats-bar" style="margin-bottom: 0;">
+                        <div class="stat-card">
+                            <span class="stat-icon">📱</span>
+                            <span class="stat-value" id="adminTotalApps">0</span>
+                            <span class="stat-label">إجمالي التطبيقات</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">📥</span>
+                            <span class="stat-value" id="adminTotalDownloads">0</span>
+                            <span class="stat-label">إجمالي التحميلات</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">📅</span>
+                            <span class="stat-value" id="adminTodayDownloads">0</span>
+                            <span class="stat-label">تحميلات اليوم</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3 class="form-title">
+                        <span>🏆</span>
+                        <span>أكثر التطبيقات تحميلاً</span>
+                    </h3>
+                    <div id="topAppsChart">
+                        <!-- Top apps chart will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchView('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">الرئيسية</span>
+            </div>
+            <div class="nav-item" onclick="switchView('categories')">
+                <span class="nav-icon">📂</span>
+                <span class="nav-label">التصنيفات</span>
+            </div>
+            <div class="nav-item" onclick="switchView('favorites')">
+                <span class="nav-icon">⭐</span>
+                <span class="nav-label">المفضلة</span>
+            </div>
+            <div class="nav-item" onclick="switchView('about')">
+                <span class="nav-icon">ℹ️</span>
+                <span class="nav-label">حول</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- App Details Modal -->
+    <div class="modal-overlay" id="appModal">
+        <div class="modal-content">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalAppName">اسم التطبيق</h3>
+                <button class="modal-close" onclick="closeAppModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 🔧 Configuration & Global Variables
+        // ==========================================
+        const CONFIG = {
+            API_URL: 'https://your-api-url.com', // سيتم تحديثه لاحقاً
+            OWNER_IDS: [8380781408, 5845118527],
+            TELEGRAM_BOT_USERNAME: 'your_bot_username'
+        };
+
+        let currentUser = null;
+        let isAdmin = false;
+        let apps = [];
+        let filteredApps = [];
+        let currentCategory = 'all';
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let screenshots = [];
+
+        // ==========================================
+        // 🚀 Initialization
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initTelegramWebApp();
+            loadApps();
+            setupEventListeners();
+            hideLoadingScreen();
+        });
+
+        function initTelegramWebApp() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                tg.ready();
+                tg.expand();
+                
+                // Get user data
+                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    currentUser = tg.initDataUnsafe.user;
+                    console.log('User:', currentUser);
+                    
+                    // Check if user is admin
+                    if (CONFIG.OWNER_IDS.includes(currentUser.id)) {
+                        isAdmin = true;
+                        document.getElementById('adminPanelBtn').style.display = 'flex';
+                        showToast('success', 'مرحباً بك!', `أهلاً ${currentUser.first_name}، أنت مسؤول`);
+                    }
+                }
+
+                // Apply Telegram theme
+                if (tg.themeParams) {
+                    applyTelegramTheme(tg.themeParams);
+                }
+
+                // Setup main button if needed
+                tg.MainButton.hide();
+                
+                // Setup back button
+                tg.BackButton.onClick(() => {
+                    if (document.getElementById('adminPanel').classList.contains('active')) {
+                        toggleAdminPanel();
+                    } else if (document.getElementById('appModal').classList.contains('active')) {
+                        closeAppModal();
+                    }
+                });
+            } else {
+                // Running outside Telegram - for testing
+                console.log('Running outside Telegram Web App');
+                // Show admin button for testing
+                // document.getElementById('adminPanelBtn').style.display = 'flex';
+                // isAdmin = true;
+            }
+        }
+
+        function applyTelegramTheme(themeParams) {
+            if (themeParams.bg_color) {
+                document.documentElement.style.setProperty('--bg-primary', themeParams.bg_color);
+            }
+            if (themeParams.secondary_bg_color) {
+                document.documentElement.style.setProperty('--bg-secondary', themeParams.secondary_bg_color);
+            }
+            if (themeParams.text_color) {
+                document.documentElement.style.setProperty('--text-primary', themeParams.text_color);
+            }
+        }
+
+        function hideLoadingScreen() {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hide');
+            }, 1500);
+        }
+
+        function setupEventListeners() {
+            // Search input clear button
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const clearBtn = document.getElementById('searchClear');
+                clearBtn.classList.toggle('show', this.value.length > 0);
+            });
+
+            // Drag and drop for file uploads
+            setupDragAndDrop('iconUploadArea', 'appIcon');
+            setupDragAndDrop('apkUploadArea', 'appApk');
+
+            // Modal close on overlay click
+            document.getElementById('appModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeAppModal();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAppModal();
+                    closeScreenshotViewer();
+                }
+            });
+        }
+
+        function setupDragAndDrop(areaId, inputId) {
+            const area = document.getElementById(areaId);
+            const input = document.getElementById(inputId);
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                area.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                area.addEventListener(eventName, () => {
+                    area.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                area.addEventListener(eventName, () => {
+                    area.classList.remove('dragover');
+                }, false);
+            });
+
+            area.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    input.files = files;
+                    input.dispatchEvent(new Event('change'));
+                }
+            }, false);
+        }
+
+        // ==========================================
+        // 📱 Apps Loading & Display
+        // ==========================================
+        async function loadApps() {
+            try {
+                // Simulated apps data - will be replaced with API call
+                apps = [
+                    {
+                        id: 1,
+                        name: 'تطبيق المحادثات المطور',
+                        description: 'تطبيق محادثات متطور يدعم جميع المميزات الحديثة مع واجهة أنيقة وسهلة الاستخدام. يتضمن مكالمات صوتية ومرئية عالية الجودة.',
+                        developer: 'آل سنجق',
+                        category: 'social',
+                        version: '2.5.0',
+                        size: '25.4 MB',
+                        downloads: 15420,
+                        rating: 4.8,
+                        icon: 'https://via.placeholder.com/150/6c5ce7/ffffff?text=💬',
+                        screenshots: [
+                            'https://via.placeholder.com/270x480/6c5ce7/ffffff?text=1',
+                            'https://via.placeholder.com/270x480/a29bfe/ffffff?text=2',
+                            'https://via.placeholder.com/270x480/6c5ce7/ffffff?text=3'
+                        ],
+                        badge: 'popular',
+                        file_id: 'sample_file_id_1',
+                        created_at: '2024-01-15'
+                    },
+                    {
+                        id: 2,
+                        name: 'مدير الملفات الذكي',
+                        description: 'تطبيق إدارة ملفات احترافي يدعم جميع صيغ الملفات مع إمكانية الضغط والفك والمشاركة السريعة.',
+                        developer: 'آل سنجق',
+                        category: 'tools',
+                        version: '1.8.2',
+                        size: '12.8 MB',
+                        downloads: 8930,
+                        rating: 4.5,
+                        icon: 'https://via.placeholder.com/150/00d26a/ffffff?text=📁',
+                        screenshots: [
+                            'https://via.placeholder.com/270x480/00d26a/ffffff?text=1',
+                            'https://via.placeholder.com/270x480/00b359/ffffff?text=2'
+                        ],
+                        badge: 'new',
+                        file_id: 'sample_file_id_2',
+                        created_at: '2024-01-20'
+                    },
+                    {
+                        id: 3,
+                        name: 'مشغل الوسائط المتعددة',
+                        description: 'مشغل وسائط قوي يدعم جميع صيغ الفيديو والصوت مع مميزات متقدمة مثل الترجمة والمعادل الصوتي.',
+                        developer: 'آل سنجق',
+                        category: 'media',
+                        version: '3.2.1',
+                        size: '35.2 MB',
+                        downloads: 22150,
+                        rating: 4.9,
+                        icon: 'https://via.placeholder.com/150/ff6b6b/ffffff?text=🎬',
+                        screenshots: [
+                            'https://via.placeholder.com/270x480/ff6b6b/ffffff?text=1',
+                            'https://via.placeholder.com/270x480/ee5a24/ffffff?text=2',
+                            'https://via.placeholder.com/270x480/ff6b6b/ffffff?text=3'
+                        ],
+                        badge: 'updated',
+                        file_id: 'sample_file_id_3',
+                        created_at: '2024-01-10'
+                    }
+                ];
+
+                filteredApps = [...apps];
+                renderApps();
+                updateStats();
+            } catch (error) {
+                console.error('Error loading apps:', error);
+                showToast('error', 'خطأ', 'فشل في تحميل التطبيقات');
+            }
+        }
+
+        function renderApps() {
+            const grid = document.getElementById('appsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filteredApps.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            grid.innerHTML = filteredApps.map((app, index) => `
+                <div class="app-card" style="animation-delay: ${index * 0.1}s" onclick="openAppModal(${app.id})">
+                    <div class="app-card-inner">
+                        <div class="app-card-header">
+                            <div class="app-icon-wrapper">
+                                <img src="${app.icon}" alt="${app.name}" class="app-icon" onerror="this.src='https://via.placeholder.com/150/6c5ce7/ffffff?text=📱'">
+                                ${app.badge ? `<span class="app-badge ${app.badge}">${getBadgeText(app.badge)}</span>` : ''}
+                            </div>
+                            <div class="app-info">
+                                <h3 class="app-name">${app.name}</h3>
+                                <div class="app-developer">
+                                    <span>👨‍💻</span>
+                                    <span>${app.developer}</span>
+                                </div>
+                                <div class="app-meta">
+                                    <span class="app-meta-item">
+                                        <span class="icon">📦</span>
+                                        <span>${app.size}</span>
+                                    </span>
+                                    <span class="app-meta-item">
+                                        <span class="icon">⭐</span>
+                                        <span>${app.rating}</span>
+                                    </span>
+                                    <span class="app-meta-item">
+                                        <span class="icon">🏷️</span>
+                                        <span>v${app.version}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="app-description">${app.description}</p>
+                        
+                        ${app.screenshots && app.screenshots.length > 0 ? `
+                            <div class="app-screenshots hide-scrollbar">
+                                ${app.screenshots.map(screenshot => `
+                                    <img src="${screenshot}" alt="Screenshot" class="app-screenshot" onclick="event.stopPropagation(); openScreenshotViewer('${screenshot}')">
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="app-download-section">
+                            <div class="download-stats">
+                                <span class="download-count">
+                                    <span class="icon">📥</span>
+                                    <span>${formatNumber(app.downloads)}</span>
+                                </span>
+                                <span class="download-label">مرة تحميل</span>
+                            </div>
+                            <button class="download-btn" onclick="event.stopPropagation(); downloadApp(${app.id})">
+                                <span class="icon">📥</span>
+                                <span>تحميل</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getBadgeText(badge) {
+            const badges = {
+                'new': 'جديد',
+                'updated': 'محدث',
+                'popular': 'مميز'
+            };
+            return badges[badge] || badge;
+        }
+
+        function updateStats() {
+            const totalApps = apps.length;
+            const totalDownloads = apps.reduce((sum, app) => sum + app.downloads, 0);
+            const totalUsers = Math.floor(totalDownloads * 0.7); // Simulated
+
+            animateCounter('totalApps', totalApps);
+            animateCounter('totalDownloads', totalDownloads);
+            animateCounter('totalUsers', totalUsers);
+
+            // Update admin stats too
+            document.getElementById('adminTotalApps').textContent = totalApps;
+            document.getElementById('adminTotalDownloads').textContent = formatNumber(totalDownloads);
+            document.getElementById('adminTodayDownloads').textContent = Math.floor(totalDownloads * 0.05);
+            document.getElementById('appsCountChip').textContent = `${totalApps} تطبيق`;
+        }
+
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const duration = 1000;
+            const steps = 30;
+            const stepDuration = duration / steps;
+            let currentValue = 0;
+            const increment = targetValue / steps;
+
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    currentValue = targetValue;
+                    clearInterval(timer);
+                }
+                element.textContent = formatNumber(Math.floor(currentValue));
+            }, stepDuration);
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            }
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        // ==========================================
+        // 🔍 Search & Filter
+        // ==========================================
+        function handleSearch(query) {
+            const searchQuery = query.toLowerCase().trim();
+            
+            if (searchQuery === '') {
+                filteredApps = currentCategory === 'all' 
+                    ? [...apps] 
+                    : apps.filter(app => app.category === currentCategory);
+            } else {
+                filteredApps = apps.filter(app => {
+                    const matchesSearch = app.name.toLowerCase().includes(searchQuery) ||
+                                         app.description.toLowerCase().includes(searchQuery) ||
+                                         app.developer.toLowerCase().includes(searchQuery);
+                    const matchesCategory = currentCategory === 'all' || app.category === currentCategory;
+                    return matchesSearch && matchesCategory;
+                });
+            }
+            
+            renderApps();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClear').classList.remove('show');
+            handleSearch('');
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active chip
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.category === category);
+            });
+            
+            // Filter apps
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+            handleSearch(searchQuery);
+        }
+
+        // ==========================================
+        // 📥 Download Functionality
+        // ==========================================
+        async function downloadApp(appId) {
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+
+            const downloadBtn = event.target.closest('.download-btn');
+            
+            // Add downloading state
+            downloadBtn.classList.add('downloading');
+            downloadBtn.innerHTML = '<span class="spinner"></span><span>جاري التحميل...</span>';
+
+            try {
+                // Send download request to API
+                const response = await fetch(`${CONFIG.API_URL}/api/download/${appId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUser?.id || 'anonymous',
+                        app_id: appId
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Update local download count
+                    app.downloads += 1;
+                    updateStats();
+                    
+                    // Show success message
+                    showToast('success', 'تم بنجاح!', `جاري تحميل ${app.name}`);
+                    
+                    // Trigger confetti
+                    createConfetti();
+                    
+                    // Open download link or trigger Telegram bot
+                    if (data.download_url) {
+                        window.open(data.download_url, '_blank');
+                    } else if (window.Telegram && window.Telegram.WebApp) {
+                        // Ask bot to send file
+                        window.Telegram.WebApp.sendData(JSON.stringify({
+                            action: 'download',
+                            app_id: appId,
+                            file_id: app.file_id
+                        }));
+                    }
+                } else {
+                    throw new Error('Download failed');
+                }
+            } catch (error) {
+                console.error('Download error:', error);
+                
+                // For demo purposes, simulate successful download
+                app.downloads += 1;
+                updateStats();
+                showToast('success', 'تم بنجاح!', `جاري تحميل ${app.name}`);
+                createConfetti();
+            } finally {
+                // Reset button
+                setTimeout(() => {
+                    downloadBtn.classList.remove('downloading');
+                    downloadBtn.innerHTML = '<span class="icon">📥</span><span>تحميل</span>';
+                }, 2000);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#6c5ce7', '#a29bfe', '#00d26a', '#ffc107', '#ff6b6b'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // ==========================================
+        // 📋 App Modal
+        // ==========================================
+        function openAppModal(appId) {
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+
+            document.getElementById('modalAppName').textContent = app.name;
+            
+            const isFavorite = favorites.includes(appId);
+            
+            document.getElementById('modalBody').innerHTML = `
+                <div class="app-card-header" style="margin-bottom: 20px;">
+                    <div class="app-icon-wrapper">
+                        <img src="${app.icon}" alt="${app.name}" class="app-icon" style="width: 90px; height: 90px;">
+                    </div>
+                    <div class="app-info">
+                        <h3 class="app-name" style="font-size: 1.3rem;">${app.name}</h3>
+                        <div class="app-developer">
+                            <span>👨‍💻</span>
+                            <span>${app.developer}</span>
+                        </div>
+                        <div class="rating" style="margin-top: 5px;">
+                            <span class="rating-value">${app.rating}</span>
+                            ${generateStars(app.rating)}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="app-meta" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span class="app-meta-item">
+                        <span class="icon">📦</span>
+                        <span>${app.size}</span>
+                    </span>
+                    <span class="app-meta-item">
+                        <span class="icon">🏷️</span>
+                        <span>الإصدار ${app.version}</span>
+                    </span>
+                    <span class="app-meta-item">
+                        <span class="icon">📥</span>
+                        <span>${formatNumber(app.downloads)} تحميل</span>
+                    </span>
+                    <span class="app-meta-item">
+                        <span class="icon">📅</span>
+                        <span>${app.created_at}</span>
+                    </span>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <h4 style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                    <span>📝</span>
+                    <span>وصف التطبيق</span>
+                </h4>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+                    ${app.description}
+                </p>
+                
+                ${app.screenshots && app.screenshots.length > 0 ? `
+                    <div class="divider"></div>
+                    <h4 style="margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                        <span>📸</span>
+                        <span>لقطات الشاشة</span>
+                    </h4>
+                    <div class="app-screenshots hide-scrollbar" style="margin-bottom: 20px;">
+                        ${app.screenshots.map(screenshot => `
+                            <img src="${screenshot}" alt="Screenshot" class="app-screenshot" onclick="openScreenshotViewer('${screenshot}')">
+                        `).join('')}
+                    </div>
+                ` : ''}
+                
+                <div class="divider"></div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="download-btn" style="flex: 1;" onclick="downloadApp(${app.id})">
+                        <span class="icon">📥</span>
+                        <span>تحميل التطبيق</span>
+                    </button>
+                    <button class="header-btn" style="width: 55px; height: 55px; ${isFavorite ? 'background: var(--warning); color: white;' : ''}" onclick="toggleFavorite(${app.id})">
+                        ${isFavorite ? '⭐' : '☆'}
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('appModal').classList.add('active');
+            
+            // Show back button in Telegram
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.BackButton.show();
+            }
+        }
+
+        function closeAppModal() {
+            document.getElementById('appModal').classList.remove('active');
+            
+            // Hide back button in Telegram
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.BackButton.hide();
+            }
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<span class="rating-star">⭐</span>';
+            }
+            if (hasHalfStar) {
+                stars += '<span class="rating-star">⭐</span>';
+            }
+            for (let i = fullStars + (hasHalfStar ? 1 : 0); i < 5; i++) {
+                stars += '<span class="rating-star empty">☆</span>';
+            }
+            
+            return stars;
+        }
+
+        // ==========================================
+        // ⭐ Favorites
+        // ==========================================
+        function toggleFavorite(appId) {
+            const index = favorites.indexOf(appId);
+            
+            if (index === -1) {
+                favorites.push(appId);
+                showToast('success', 'تمت الإضافة', 'تم إضافة التطبيق للمفضلة');
+            } else {
+                favorites.splice(index, 1);
+                showToast('info', 'تمت الإزالة', 'تم إزالة التطبيق من المفضلة');
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            // Refresh modal if open
+            const modal = document.getElementById('appModal');
+            if (modal.classList.contains('active')) {
+                openAppModal(appId);
+            }
+        }
+
+        // ==========================================
+        // 📷 Screenshot Viewer
+        // ==========================================
+        function openScreenshotViewer(src) {
+            document.getElementById('screenshotViewerImage').src = src;
+            document.getElementById('screenshotViewer').classList.add('active');
+        }
+
+        function closeScreenshotViewer() {
+            document.getElementById('screenshotViewer').classList.remove('active');
+        }
+
+        // ==========================================
+        // 🎨 Theme Toggle
+        // ==========================================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            document.getElementById('themeToggle').textContent = newTheme === 'dark' ? '🌙' : '☀️';
+            
+            localStorage.setItem('theme', newTheme);
+            
+            showToast('info', 'تم تغيير المظهر', newTheme === 'dark' ? 'الوضع الليلي مفعل' : 'الوضع النهاري مفعل');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeToggle').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+        // ==========================================
+        // 🧭 Navigation
+        // ==========================================
+        function switchView(view) {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Handle view switching
+            switch(view) {
+                case 'home':
+                    document.getElementById('mainContent').style.display = 'block';
+                    document.getElementById('adminPanel').classList.remove('active');
+                    currentCategory = 'all';
+                    filterByCategory('all');
+                    break;
+                case 'categories':
+                    showToast('info', 'التصنيفات', 'استخدم شريط التصنيفات في الأعلى');
+                    break;
+                case 'favorites':
+                    currentCategory = 'all';
+                    filteredApps = apps.filter(app => favorites.includes(app.id));
+                    renderApps();
+                    if (filteredApps.length === 0) {
+                        showToast('info', 'المفضلة فارغة', 'لم تقم بإضافة أي تطبيقات للمفضلة بعد');
+                    }
+                    break;
+                case 'about':
+                    showAboutModal();
+                    break;
+            }
+        }
+
+        function showAboutModal() {
+            document.getElementById('modalAppName').textContent = 'حول التطبيق';
+            document.getElementById('modalBody').innerHTML = `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div class="header-logo-icon" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 20px;">📱</div>
+                    <h2 class="gradient-text" style="font-size: 1.5rem; margin-bottom: 10px;">تطبيقات آل سنجق</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">متجر التطبيقات الحصرية</p>
+                    
+                    <div class="divider"></div>
+                    
+                    <div style="text-align: right; margin-top: 20px;">
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 15px;">
+                            مرحباً بكم في متجر تطبيقات آل سنجق، المتجر الرسمي لتطبيقاتنا الحصرية والمميزة.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 15px;">
+                            نقدم لكم تطبيقات عالية الجودة في مختلف المجالات بشكل مجاني تماماً.
+                        </p>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: var(--bg-tertiary); border-radius: var(--radius-md);">
+                            <span>الإصدار</span>
+                            <span class="chip primary">1.0.0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: var(--bg-tertiary); border-radius: var(--radius-md);">
+                            <span>المطور</span>
+                            <span>آل سنجق</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: var(--bg-tertiary); border-radius: var(--radius-md);">
+                            <span>التواصل</span>
+                            <span>@sanjaq_apps</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('appModal').classList.add('active');
+        }
+
+        function showAllApps() {
+            currentCategory = 'all';
+            filteredApps = [...apps];
+            filterByCategory('all');
+            renderApps();
+        }
+
+        // ==========================================
+        // ⚙️ Admin Panel
+        // ==========================================
+        function toggleAdminPanel() {
+            const adminPanel = document.getElementById('adminPanel');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (adminPanel.classList.contains('active')) {
+                adminPanel.classList.remove('active');
+                mainContent.style.display = 'block';
+                
+                if (window.Telegram && window.Telegram.WebApp) {
+                    window.Telegram.WebApp.BackButton.hide();
+                }
+            } else {
+                adminPanel.classList.add('active');
+                mainContent.style.display = 'none';
+                loadAdminApps();
+                
+                if (window.Telegram && window.Telegram.WebApp) {
+                    window.Telegram.WebApp.BackButton.show();
+                }
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tab === tabName);
+            });
+            
+            // Update sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.toggle('active', section.id === `${tabName}-section`);
+            });
+            
+            if (tabName === 'manage-apps') {
+                loadAdminApps();
+            }
+        }
+
+        function loadAdminApps() {
+            const list = document.getElementById('adminAppsList');
+            
+            if (apps.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state" style="padding: 40px;">
+                        <div class="empty-state-icon">📭</div>
+                        <h3 class="empty-state-title">لا توجد تطبيقات</h3>
+                        <p class="empty-state-text">لم تقم بإضافة أي تطبيقات بعد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            list.innerHTML = apps.map(app => `
+                <div class="app-list-item">
+                    <img src="${app.icon}" alt="${app.name}" class="app-list-icon" onerror="this.src='https://via.placeholder.com/150/6c5ce7/ffffff?text=📱'">
+                    <div class="app-list-info">
+                        <div class="app-list-name">${app.name}</div>
+                        <div class="app-list-stats">
+                            <span>📥 ${formatNumber(app.downloads)}</span>
+                            <span>v${app.version}</span>
+                        </div>
+                    </div>
+                    <div class="app-list-actions">
+                        <button class="action-btn edit" onclick="editApp(${app.id})" title="تعديل">✏️</button>
+                        <button class="action-btn delete" onclick="deleteApp(${app.id})" title="حذف">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 📤 File Upload Handlers
+        // ==========================================
+        function handleIconUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                showToast('error', 'خطأ', 'يرجى اختيار ملف صورة صالح');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('iconUploadArea').style.display = 'none';
+                document.getElementById('iconPreview').style.display = 'flex';
+                document.getElementById('iconPreviewImage').src = e.target.result;
+                document.getElementById('iconFileName').textContent = file.name;
+                document.getElementById('iconFileSize').textContent = formatFileSize(file.size);
+            };
+            reader.readAsDataURL(file);
+            
+            showToast('success', 'تم الرفع', 'تم رفع الأيقونة بنجاح');
+        }
+
+        function removeIcon() {
+            document.getElementById('appIcon').value = '';
+            document.getElementById('iconUploadArea').style.display = 'block';
+            document.getElementById('iconPreview').style.display = 'none';
+        }
+
+        function handleApkUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Validate file type
+            if (!file.name.endsWith('.apk')) {
+                showToast('error', 'خطأ', 'يرجى اختيار ملف APK صالح');
+                return;
+            }
+            
+            // Check file size (50MB limit)
+            if (file.size > 50 * 1024 * 1024) {
+                showToast('error', 'خطأ', 'حجم الملف يتجاوز 50 ميجابايت');
+                return;
+            }
+            
+            document.getElementById('apkUploadArea').style.display = 'none';
+            document.getElementById('apkPreview').style.display = 'flex';
+            document.getElementById('apkFileName').textContent = file.name;
+            document.getElementById('apkFileSize').textContent = formatFileSize(file.size);
+            
+            showToast('success', 'تم الرفع', 'تم رفع ملف APK بنجاح');
+        }
+
+        function removeApk() {
+            document.getElementById('appApk').value = '';
+            document.getElementById('apkUploadArea').style.display = 'block';
+            document.getElementById('apkPreview').style.display = 'none';
+        }
+
+        function handleScreenshotsUpload(input) {
+            const files = Array.from(input.files);
+            
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    screenshots.push({
+                        file: file,
+                        preview: e.target.result
+                    });
+                    renderScreenshots();
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            input.value = '';
+        }
+
+        function renderScreenshots() {
+            const grid = document.getElementById('screenshotsGrid');
+            
+            grid.innerHTML = screenshots.map((screenshot, index) => `
+                <div class="screenshot-item">
+                    <img src="${screenshot.preview}" alt="Screenshot ${index + 1}">
+                    <button class="screenshot-remove" onclick="removeScreenshot(${index})">✕</button>
+                </div>
+            `).join('') + `
+                <div class="add-screenshot-btn" onclick="document.getElementById('screenshotInput').click()">
+                    <span style="font-size: 2rem;">➕</span>
+                    <span style="font-size: 0.8rem;">إضافة صورة</span>
+                </div>
+            `;
+        }
+
+        function removeScreenshot(index) {
+            screenshots.splice(index, 1);
+            renderScreenshots();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // ==========================================
+        // 📝 Form Submission
+        // ==========================================
+        async function handleAddApp(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submitAppBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span><span>جاري النشر...</span>';
+            
+            const formData = new FormData();
+            formData.append('name', document.getElementById('appName').value);
+            formData.append('description', document.getElementById('appDescription').value);
+            formData.append('category', document.getElementById('appCategory').value);
+            formData.append('version', document.getElementById('appVersion').value);
+            
+            const iconFile = document.getElementById('appIcon').files[0];
+            const apkFile = document.getElementById('appApk').files[0];
+            
+            if (iconFile) formData.append('icon', iconFile);
+            if (apkFile) formData.append('apk', apkFile);
+            
+            screenshots.forEach((screenshot, index) => {
+                formData.append(`screenshot_${index}`, screenshot.file);
+            });
+
+            try {
+                const response = await fetch(`${CONFIG.API_URL}/api/apps`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const newApp = await response.json();
+                    apps.unshift(newApp);
+                    filteredApps = [...apps];
+                    
+                    showToast('success', 'تم بنجاح!', 'تم نشر التطبيق بنجاح');
+                    createConfetti();
+                    
+                    // Reset form
+                    document.getElementById('addAppForm').reset();
+                    removeIcon();
+                    removeApk();
+                    screenshots = [];
+                    renderScreenshots();
+                    
+                    // Update stats
+                    updateStats();
+                    loadAdminApps();
+                } else {
+                    throw new Error('Upload failed');
+                }
+            } catch (error) {
+                console.error('Error adding app:', error);
+                
+                // For demo - add app locally
+                const newApp = {
+                    id: Date.now(),
+                    name: document.getElementById('appName').value,
+                    description: document.getElementById('appDescription').value,
+                    developer: 'آل سنجق',
+                    category: document.getElementById('appCategory').value,
+                    version: document.getElementById('appVersion').value,
+                    size: '10 MB',
+                    downloads: 0,
+                    rating: 5.0,
+                    icon: 'https://via.placeholder.com/150/6c5ce7/ffffff?text=📱',
+                    screenshots: [],
+                    badge: 'new',
+                    file_id: 'demo_file_id',
+                    created_at: new Date().toISOString().split('T')[0]
+                };
+                
+                apps.unshift(newApp);
+                filteredApps = [...apps];
+                renderApps();
+                
+                showToast('success', 'تم بنجاح!', 'تم نشر التطبيق بنجاح (وضع تجريبي)');
+                createConfetti();
+                
+                // Reset form
+                document.getElementById('addAppForm').reset();
+                removeIcon();
+                removeApk();
+                screenshots = [];
+                renderScreenshots();
+                
+                updateStats();
+                loadAdminApps();
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>🚀</span><span>نشر التطبيق</span>';
+            }
+        }
+
+        function editApp(appId) {
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+            
+            // Switch to add app tab and populate form
+            switchAdminTab('add-app');
+            
+            document.getElementById('appName').value = app.name;
+            document.getElementById('appDescription').value = app.description;
+            document.getElementById('appCategory').value = app.category;
+            document.getElementById('appVersion').value = app.version;
+            
+            showToast('info', 'وضع التعديل', 'قم بتعديل البيانات ثم اضغط نشر');
+        }
+
+        async function deleteApp(appId) {
+            if (!confirm('هل أنت متأكد من حذف هذا التطبيق؟')) return;
+            
+            try {
+                const response = await fetch(`${CONFIG.API_URL}/api/apps/${appId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    apps = apps.filter(a => a.id !== appId);
+                    filteredApps = filteredApps.filter(a => a.id !== appId);
+                    renderApps();
+                    loadAdminApps();
+                    updateStats();
+                    
+                    showToast('success', 'تم الحذف', 'تم حذف التطبيق بنجاح');
+                }
+            } catch (error) {
+                // For demo - delete locally
+                apps = apps.filter(a => a.id !== appId);
+                filteredApps = filteredApps.filter(a => a.id !== appId);
+                renderApps();
+                loadAdminApps();
+                updateStats();
+                
+                showToast('success', 'تم الحذف', 'تم حذف التطبيق بنجاح');
+            }
+        }
+
+        // ==========================================
+        // 🔔 Toast Notifications
+        // ==========================================
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type]}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto remove
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+            
+            // Haptic feedback
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.HapticFeedback.notificationOccurred(
+                    type === 'success' ? 'success' : type === 'error' ? 'error' : 'warning'
+                );
+            }
+        }
+
+        // ==========================================
+        // 🔄 Ripple Effect
+        // ==========================================
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.download-btn, .submit-btn, .header-btn, .category-chip')) {
+                const button = e.target.closest('.download-btn, .submit-btn, .header-btn, .category-chip');
+                const rect = button.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                
+                ripple.className = 'ripple';
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+                
+                button.style.position = 'relative';
+                button.style.overflow = 'hidden';
+                button.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            }
+        });
+
+        // ==========================================
+        // 📱 PWA & Offline Support
+        // ==========================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Service worker registration would go here
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+
+        // Handle online/offline status
+        window.addEventListener('online', () => {
+            showToast('success', 'متصل', 'تم استعادة الاتصال بالإنترنت');
+        });
+
+        window.addEventListener('offline', () => {
+            showToast('warning', 'غير متصل', 'لا يوجد اتصال بالإنترنت');
+        });
+
+        console.log('🚀 تطبيقات آل سنجق - تم التحميل بنجاح');
+    </script>
+</body>
+</html>
